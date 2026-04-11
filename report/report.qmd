@@ -1,0 +1,256 @@
+---
+title: Final Review PhD Research Report
+subtitle: Tools for forecasting large collections of time series
+author: "Mitchell O'Hara-Wild"
+branding: true
+spacing: 1.3
+bibliography: references.bib
+format: memo-pdf
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(gt)
+```
+
+
+<!-- 1. Title of the thesis -->
+
+<!-- 2. Background and motivation for the research question(s) being addressed in the thesis -->
+
+# Background and motivation
+
+Large collections of data are collected across all industries, and with the growing use of IoT sensors and other scalable data collection processes, more time series data is available than ever. The scale of this data collection is increasing both in the frequency of observations and the number of things being measured. Making sense of this data can be challenging for a multitude of reasons, and widely used time series analysis software is unsuitable for the task. Measuring data at a finer temporal and cross-sectional granularity exposes more nuanced patterns that require more flexible models for forecasting. More complex cross-sectional relationships between time series are emerging, necessitating new approaches for encoding the coherence structure of the collection. A complete hierarchy of time series data with many disaggregating attributes can be computationally expensive to forecast, and since the majority of time series contain little forecast-able information, the forecast accuracy for series of interest can worsen. Another complication in modern time series analysis is the collation and analysis of data from multiple sources, which are often measured at different temporal granularities.
+
+My research aims to ease these difficulties by developing new tools and methodologies for flexibly forecasting these series across all temporal and cross-sectional granularities.
+
+<!-- 1.  -->
+<!-- 2. Develop a new interface for interacting with distributions in software, allowing models to directly return predicted distributions. This provides a necessary foundation for working with forecasts from different models trained across a collection of time series. -->
+<!-- 3. Develop techniques and software for analysing data across different temporal granularities, including the creation of new time structures capable of representing and operating on points in time with different precisions. -->
+<!-- 4. Design and implement an extensible framework for flexibly modelling, evaluating, and coherently forecasting large collections of time series. -->
+
+<!-- 1. Provide vectorised distributions to enable more useful analysis of forecasts -->
+<!-- 2. Design a unifying infrastructure for time series modelling -->
+<!-- 3. Provide tools for analysing data -->
+
+<!-- 3. An overview of the thesis, including some brief detail of the proposed content of all -->
+<!-- chapters. This should encompass a description of the theoretical and conceptual -->
+<!-- framework that underlies the thesis, and the procedures that are to be used in -->
+<!-- addressing the research questions -->
+
+# Thesis overview
+
+My proposed research consolidates many aspects of time series analysis and forecasting into a cohesive and unified framework. Bringing together many disparate concepts allows researchers and practitioners to use these methods in new ways that work best for their needs. This work involves finding the common themes in time series analysis and research to design simple interfaces that work well together in combination to provide flexible analysis and modelling workflows. A focused theme of the thesis is forecast reconciliation, however much of the contributions are foundational with applications that reach beyond coherent forecasting. A summary of how the thesis topics outlined below relate is as follows:
+<!-- A summary of how the thesis topics outlined below relate to producing coherent probabilistic cross-temporal forecasts are as follows: -->
+
+* Topic 1: *Cross-temporal coherency constraints*
+
+  Graphs flexibly describe cross-temporal relationships between time series.
+* Topic 2: *Overcoming too many series in a collection*
+
+  Pruning graphs to remove uninformative time series can both improve forecasting accuracy and computation time.
+* Topic 3: *Representing probabilistic forecasts* 
+
+  Vectorised distributions for use in a tidy forecasting workflow to adequately describe forecast uncertainty.
+* Topic 4: *Mixed temporal data and operations*
+
+  Representing time with varied temporal granularities in a tidy time series data structure to support temporal aggregation and coherency constraints.
+* Topic 5: *Grammar of temporal graphics*
+
+  Extends the grammar of graphics to support calendar-based temporal visualisation.
+* Topic 6: *Tidy forecasting framework*
+
+  This software contribution combines the foundational tools described above to support a tidy forecasting workflow. The tool is capable of producing probabilistic cross-temporally coherent forecasts for large collections of time series.
+
+A significant output of this work is the translation of research into statistical software for broader impact and practical applications. The design of this software empowers time series practitioners with the flexibility to accurately represent their data with models, and researchers with a framework to rapidly implement and evaluate new methodologies against existing techniques.
+
+## Topic 1: Representing coherent time series collections with graphs {#sec-graph}
+
+Accurate forecasts of large collections of time series are critically important to decision-makers for the efficient operation of an organisation. These collections of time series are often intrinsically structured for aggregation. Collections of time series are typically related in hierarchical or grouped structures [@hyndmanForecastingPrinciplesPractice2021], however more flexibly structured relationships between time series are possible. Forecasting the most aggregated series in the structure is useful for organisational strategy and planning, while the disaggregated forecasts are important for managing local operations. Forecasts of each series from independent models will typically not align with the aggregation structure of the data, and this inconsistency presents an inherent forecast error. Correcting for this structural error presents an opportunity to leverage additional information from other series to produce more accurate and coherent forecasts.
+
+<!-- Introduction to progression of reconciliation, and Dani's contributions -->
+The process of adjusting forecasts to satisfy these aggregation constraints was first introduced by @hyndmanOptimalCombinationForecasts2011. This technique of forecast reconciliation has since been extended to include temporal aggregation [@athanasopoulosForecastingTemporalHierarchies2017], cross-temporal aggregation [@kourentzesCrosstemporalCoherentForecasts2019], and improved minimum trace reconciliation weights [@wickramasuriyaOptimalForecastReconciliation2019]. @girolimettoPointProbabilisticForecast2024 generalises these aggregation constraints beyond interactions of hierarchical, grouped, and temporal to include any linear relationship between series. These general linear constraints allow forecast reconciliation techniques to be applied on collections of time series which do not follow the typical 'upper' and 'bottom' classification of series present in hierarchical and grouped structures.
+
+<!-- Relevance to my research topic, with opportunity to extend -->
+In this chapter, I propose an alternative graph-based representation for coherency constraints on a collection of time series. Using directed acyclical graphs rather than constraint matrices presents several key advantages. Representing constraints with graphs simplifies their construction and enables direct visualisation of the relationship between series via graph visualisation. Using graphs to describe the structure of large collections of related time series also enables improved manipulation tools to remove irrelevant or otherwise unwanted sections of data without disrupting the coherency constraints. Graphs which constrain the parent nodes to be linear combinations of child nodes can be directly converted to general linear constraint matrices, however graph representations also enable the encoding of non-linear relationships.
+
+## Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series {#sec-prune}
+
+Large collections of related time series are commonly structured with aggregation constraints, whereby each series possesses various attributes that identify their relation to other series. These attributes typically relate to what is being measured, such as product categories or store locations for the sales of a product over time. When there are many attributes for time series data, the number of series in the collection quickly becomes unmanageable with disproportionately many uninformative disaggregated series. This presents many problems for forecasting, since producing many forecasts can be computationally infeasible and the forecast accuracy for aggregated series of interest can worsen [@wangOptimalForecastReconciliation2024].
+
+To overcome these problems, I propose using time series features [@kangVisualisingForecastingAlgorithm2017] to identify noisy, uninformative, or otherwise unwanted series and leveraging the graph structure from topic 1 to safely remove them while preserving coherency constraints. Pruning series from the bottom of the structure would result in graph coherency constraints since a common bottom level is no longer present. Various control points are possible, including specifications for features, thresholds, and coherent pruning rules to produce a reduced set of coherent series for forecasting. Pruning subgraphs of time series from the collection can substantially reduce the number of series to forecast, while retaining most of the information. This helps limit the computational complexity of forecasting, while improving forecast accuracy for aggregated series due to reduced model misspecification in more disaggregated series.
+
+<!-- Pruning and middle-out reconciliation -->
+
+## Topic 3: Statistical computing with vectorised operations on distributions {#sec-dist}
+
+The distributional nature of model predictions is often understated, with the default output of prediction methods of statistical software usually only producing point predictions (usually the mean of the distribution). Some R packages such as [forecast](https://cran.r-project.org/package=forecast) [@hyndmanAutomaticTimeSeries2008] further emphasise uncertainty by producing point forecasts and intervals by default, however the user's ability to interact with them is limited.
+
+R is a functional programming language that provides many vectorised functions, and the included distribution functions follow this design. The statistics and shape of a distribution are characterised by the name of the function, and the function's arguments parameterise the distribution. For example, the cdf/pdf/quantiles/samples from a Normal distribution are obtained using the `dnorm()`/`pnorm()`/`qnorm()`/`rnorm()` functions respectively. The names of these functions are brief and do not clearly describe the statistic being computed from which distribution. There have been many attempts at improving this design, which typically represent the distribution as an object containing both the shape and its parameterisation. In R, the distr package [@ruckdeschelGeneralPurposeConvolution2014] and its extensions use S4 classes to represent many common distributions, distr6 [@sonabendDistr6R6ObjectOriented2021] uses R6 classes, and [@hayesDistributions3ProbabilityDistributions2019] uses S3 dispatch methods. The benefit of storing parameterised distributions as objects is that these objects can be used with common functions regardless of the distribution's shape. These packages are generally designed to work with one distribution at a time, which is useful for teaching but not practical for working with multiple predictions from models.
+
+Vectors of distributions solve these problems, allowing models to directly provide complete distributions for each of the predictions. This vectorised interface for distributions can be built upon the vctrs package [@wickhamVctrsVectorHelpers2018], which provides tools for creating new vectorised objects that follow [tidyverse design principles](https://design.tidyverse.org/). Vectors usually contain objects of the same structure, but for distributions it is valuable that different shapes of distributions can co-exist within the same vector. This enables computation across different types of distributions, which is especially valuable when predicted distributions from multiple models are of different shapes within a tidy rectangular dataset. Working with vectors of distributions allows the calculation of various statistics on predictions from models in extension to the usual outputs such as cdf, pdf, quantiles and generating random numbers. This includes computing point forecasts, intervals, and HDRs [@hyndmanComputingGraphingHighest1996]; easily evaluating prediction accuracy with continuous ranked probability scores [@mathesonScoringRulesContinuous1976]; and visualising these predictions with uncertainty [@puProbabilisticGrammarGraphics2020; @kayGgdistVisualizationsDistributions2023]. It is also useful to modify distributions, including applying transformations, inflating values, truncating distributions, and creating mixtures of distributions; this flexibility is necessary to adequately describe the structure of the data collected. A unified vector-based interface for distributions is important for the statistical software ecosystem, providing a foundation for producing forecasts with different shapes across all levels of temporal and cross-sectional disaggregation.
+
+<!-- The vctrs package [@wickham2022vctrs] provides tools for creating new vectorised objects that follow [tidyverse design principles](https://design.tidyverse.org/), and is a useful foundation for producing these objects. -->
+
+<!-- The design of model prediction functions in R emphasise point predictions over distributions (usually the mean of the distribution), and make it difficult to obtain and compute from the predicted distributions. -->
+
+
+<!-- A short-moderately sized paper describing how distributional helps to provide useful objects for storing uncertainty. It includes: -->
+
+<!-- 1. How most models produce predictions and represent uncertainty -->
+<!-- 2. How distributions are represented in R -->
+<!-- 3. The distributional package for vectorised distributions -->
+<!-- 4. Representing predictions with distributional -->
+<!-- 5. Hypothesis testing with distributional -->
+<!-- 6. Operations and modifiers of distributions -->
+<!-- 7. Visualising uncertainty with ggdist (minor) -->
+
+<!-- @besancon2021distributionsjl, -->
+
+
+## Topic 4: Mixed temporal data and operations {#sec-mixtime}
+
+Time series data is collected at many different frequencies, from event data recorded with millisecond precision to annually reported data that aggregates everything from that year. Existing research and software implementations consider the temporal granularity (or resolution) of data, but are inadequate for an accurate analysis across different temporal granularities. The most common temporal granularities in software are date (days) and time (seconds), however it is common for data to be collected less often than daily or more frequently than secondly. The lubridate R package [@spinuLubridateMakeDealing2010] provides many helpful functions to work with these objects, along with time periods and intervals, but is ultimately restricted by these two granularities. Both tsibble [@wangTsibbleTidyTemporal2018] and zoo [@zeileisZooS3Infrastructure2005] R packages provide monthly and quarterly temporal granularities, but lack the tooling for comparison between points in time of different granularities. This makes it difficult, for example, to identify if the day 2022-10-27 is before/within/after the month 2022-Oct or quarter 2022-Q1. 
+
+Mixed temporal granularities can arise for a variety of reasons. You might like to use two sources of data that are observed at different frequencies. Or perhaps the data was previously recorded once a month but is now recorded every day. Mixed temporal granularities also result from temporal aggregation, where you might start with daily data and then compute weekly aggregates from it and use both granularities for forecasting with temporal reconciliation [@athanasopoulosForecastingTemporalHierarchies2017;@difonzoCrosstemporalForecastReconciliation2023]. Some time series models like MIDAS regression [@andreouForecastingMixedFrequencyData2012] are designed to forecast with data from mixed temporal granularities and would benefit from improved time classes to structure the model's data.
+
+It is not currently possible to mix temporal granularities within the same vector in existing software. As a result, it is common to either use the starting time at the finest common granularity or to aggregate up to the largest common granularity. The first approach now inaccurately represents the observations as a more exact measurement, causing issues with visualisation and modelling. The second approach throws away valuable information. Greater flexibility is needed for representing time, and this research will provide the necessary tools for improving time series visualisation, temporal reconciliation, and mixed granularity analysis.
+
+## Topic 5: Grammar of temporal graphics {#sec-ggtime}
+
+Effective use of statistical graphics in exploratory time series analysis helps uncover temporal patterns that are needed to accurately specify models. While several commonly used plots exist for visualising time series, little work has been done to formalise them into a unified grammar of temporal graphics. Decomposing traditional time series graphics such as time plots and seasonal plots into modular grammatical elements provides the flexibility needed to clearly visualise multiple seasonality, cycles, and other complex patterns.
+
+Temporal data visualisation requires special handling to highlight patterns shaped by calendar systems, much like the nuances of spatial, graph, and uncertainty visualisation. The proposed grammar incorporates calendrical concepts to visually align time points at different granularities and time zones, warp time to standardise irregular cyclical durations, and wrap time into hierarchical calendar layouts. Foundational to this grammar is the data layer, which leverages the calendar-based representation of time points provided by the `mixtime` R package developed to enable tidy temporal reconciliation in topic 4. The associated ggtime R package implements this grammar of temporal graphics, which supports combining modular grammatical elements into both familiar and novel visualisations of complex time series patterns.
+
+## Topic 6: Probabilistic forecasting at scale using tidy data structures
+
+<!-- Motivation -->
+Modelling in statistical software like R typically provides tools for estimating a single model, and the code for estimating many models is left up to the analyst to implement. This makes simple tasks like comparing one model against another across multiple series cumbersome to compute. A time series dataset usually consists of multiple series, and it is common to ask similar questions about each of these series. For instance, one might wonder how the seasonality differs in each series, or wish to predict each series one year into the future. Existing implementations, like the widely popular R package `forecast` [@hyndmanAutomaticTimeSeries2008], are inadequate for modelling the high frequency and large scale data seen in modern forecasting projects. New methods are needed to support answering these questions across large collections of time series.
+
+<!-- The widely used forecast package [@hyndman2008forecast] is popular for bringing several forecasting models together using a similar interface, but falls short of many modern forecasting problems. --> 
+
+
+<!-- Modelling -->
+Most cross-sectional models in R share a common syntax for specifying models with symbolic model formulas [@wilkinsonSymbolicDescriptionFactorial1973;@chambersStatisticalModels2017]. The response variable is declared on the left, and regressors on the right of the formula separator '$\sim$'. Despite conceptual similarity with these models, time series models generally do not use this formula syntax and instead use function arguments to specify models. This obscures the mechanism for describing time series patterns and makes it comparatively difficult to add regressors. Time series models in R often have inconsistent interfaces and return incompatible objects, which makes performing common tasks like forecast reconciliation [@panagiotelisProbabilisticForecastReconciliation2023] and accuracy evaluation [@hyndmanAnotherLookMeasures2006] challenging. This research aims to use symbolic model formulas to specify time series models, and standardise how models are estimated across many time series.
+
+<!-- Forecasting -->
+The forecast package [@hyndmanAutomaticTimeSeries2008] is notable for emphasising forecast uncertainty by providing forecast intervals and means by default, where most other models only produce point predictions. Using the vectorised distributions described earlier, this project aims to provide forecast distributions from which intervals and point forecasts can be obtained from. The combination of modelling at scale across many series, the use of vectorised forecast distributions, and the mixed temporal granularity tools makes the design of a general interface for probabilistic cross-temporal forecast reconciliation possible.
+
+<!-- Tidyverse design -->
+This project builds upon the tidy temporal data structures by @wangTsibbleTidyTemporal2018, offering new tidyverse-compatible [@wickhamWelcomeTidyverse2019] tools for exploring, modelling, and forecasting time series at scale. The software resulting from this research aims to provide a consistent and flexible interface that is extensible to support new models and methodologies in forecasting. This work incorporates the foundational research in the prior topics in order to facilitate producing probabilistic cross-temporally coherent forecasts for large collections of time series.
+
+
+<!-- A detailed paper describing the design of the fable package for forecasting. Themes include: -->
+
+<!-- 1. Scale / Parallelisation -->
+<!-- 2. Extensibility -->
+<!-- 3. Flexibility (combination, etc.) -->
+<!-- 4. Consistency -->
+<!-- 5. Model specification -->
+<!-- 6. Model estimation -->
+<!-- 7. Representing forecast uncertainty -->
+<!-- 8. Accuracy evaluation -->
+
+<!-- 4. A more detailed explanation of the element (e.g. chapter), to be presented orally -->
+# Final review presentation topic
+
+The oral presentation component of my final review milestone will focus on the fourth topic of my thesis: mixed temporal data and operations. In this talk, I will discuss the data structures and operations I've developed to support mixed granularity exploratory time series analysis. There are many situations in which a time-series analysis requires working with data available at different precisions, for instance the temporal resolution may change over time (e.g. the ABS's recent change from reporting CPI quarterly to monthly), or data from different sources may be collected at different frequencies (e.g. daily sales data and monthly economic indicators). Of particular relevance to this thesis, mixed temporal granularities arise from temporal aggregation as part of temporal reconciliation (e.g. forecasting monthly, quarterly and annual series with temporal reconciliation).
+
+In all cases, existing techniques and software are inadequate for working with mixed temporal granularities. The most common temporal granularities in software are date (ymd) and time (ymd_hms), however it is common for data to be collected less often than daily or more frequently than secondly. In practice, it is common to either use the starting time at the finest common granularity or to aggregate up to the coarsest common granularity. This process loses either temporal structure or data resolution, which is largely a consequence of the inability to represent time points with different granularities in the same data structure. Some additional granularities are implemented in other software tools, including weekly, monthly, and quarterly in tsibble [@wangTsibbleTidyTemporal2018] and zoo [@zeileisZooS3Infrastructure2005] R packages, and nanoseconds in nanotime [@eddelbuettelNanotimeNanosecondResolutionTime2016]. Pandas for Python can represent time with day, second, millisecond, microsecond, and nanosecond units [@mckinneyDataStructuresStatistical2010], with coarser granularities implemented with finer time units and a frequency attribute. There is also limited support for non-Gregorian calendar systems in data analysis software, which is useful for identifying cultural and religious patterns (such as holidays) in time series data. The calcal package R [@hyndmanCalcalCalendricalCalculations2025] implements the calendars described in Calendrical Calculations [@reingoldCalendricalCalculationsUltimate2018], and the proposed JavaScript Temporal object and API [@tc39-temporal] adds dates from other calendars. While there are many tools for representing and manipulating time, their capabilities vary widely with inconsistent treatment of time zones, granularities, and calendar systems.
+
+All known implementations of time data structures are inadequate for working with mixed temporal granularities, and there is no software that can represent time points with different granularities in the same vector. This makes it difficult to work with data from multiple sources, or to perform temporal aggregation and reconciliation across different granularities. Mixed temporal granularities can arise for a variety of reasons. You might like to use two sources of data that are observed at different frequencies. Or perhaps the data was previously recorded once a month but is now recorded every day. Mixed temporal granularities also result from temporal aggregation, where you might start with daily data and then compute weekly aggregates from it and use both granularities for forecasting with temporal reconciliation [@athanasopoulosForecastingTemporalHierarchies2017; @difonzoCrosstemporalForecastReconciliation2023]. Some time series models like MIDAS regression [@andreouForecastingMixedFrequencyData2012] are designed to forecast with data from mixed temporal granularities and would benefit from improved time classes to structure the model's data.
+
+To support data analysis and forecasting of time series across different temporal granularities, I have developed a new class of temporal vectors that can represent time points with different granularities within the same vector. The data structure and algorithms implemented in the `mixtime` R package are designed to be principled, computationally efficient, and extensible. The design builds on an extensible set of time units, which combine to form calendar systems. The relationship between adjacent time units are defined with cardinality and divmod methods, which form a graph that can be traversed to convert between any two time units. Primitive civil and astronomical time units are provided for common units across calendar systems (e.g. days, hours, minutes, seconds, ...). These primitives provide timezone support for civil calendars and location-based calculations for astronomical calendars, which is inherited by calendars that build upon them. The ability to analyse data in terms of civil and astronomical days is particularly useful for analysing human and natural phenomena, which are largely shaped by civil time and daylight patterns respectively.
+
+Unlike most other time classes, `mixtime` time points are stored as the number of chronons (a time unit describing the smallest time increment) since the calendar's epoch. This allows regularly spaced time points to be efficiently stored with R's ALTREP sequences [@rcore2025], which store the start, step, and length of a sequence rather than enumerating all time points. Both linear and cyclical time points are supported, with the latter using an additional time unit to define the cycle. All time classes work with discrete and continuous time models, defined with integer and floating point numbers respectively. These time vectors with different chronons and cycles can be combined in a single vector using the `vecvec` data structure [@ohara-wildVecvecConstructMixed2025]. This data structure stores subsequences of time at specific granularities in lists, allowing ALTREP to be used for each regular subsequence. This design allows for efficient storage and computation of time points with different granularities, which is necessary for time series analysis and modelling across multiple granularities.
+
+Additional details are available in the associated working paper.
+
+<!-- 5. A timetable for completing the thesis and a statement of progress to date -->
+
+{{< pagebreak >}}
+
+# Statement of progress
+
+The paper for graph coherency constraints (topic 1) is being extended to describe how graph coherency applies to temporal reconciliation with irregular coherence structure arising from irregular cardinality (e.g. leap years and daylight savings time). In this process, the paper is being restructured to be a more concise contribution suitable for the Journal of Computational and Graphical Statistics (JCGS). Two probable datasets have been identified for the paper on graph pruning (topic 2), it is our understanding that ethics approval is not required to use these datasets. Once this data is obtained and analysis is complete, the applications section of the paper will be written for the paper to be submitted to the International Journal of Forecasting (IJF).
+
+A paper on vectorised distributions (topic 3) is being written for the R Journal, in a collaboration with Matthew Kay (Associate Professor at Northwestern University). The structure of this paper has been established, which features a summary of existing data structures in distributional statistics and a description of the design principles of the `distributional` R package which produce semantic preserving vectors of distributions. This work thematically similar to the work on mixed-granularity time vectors (topic 4), since they share the same underlying 'vectors of vectors' design of `vecvec` to implement vectors of distributions (multiple distribution shapes) and vectors of time points (multiple temporal granularities).
+
+The development of the `mixtime` data structure has undergone several iterations, and has now matured into a stable design that is ready for publication. Part of this iterative process has been the redevelopment of `vecvec` to use R's S7 class system which has allowed for a more robust and efficient implementation of the 'vectors of vectors' design. The `mixtime` R package is ready for a release on CRAN once the updates to the `vecvec` package are available on CRAN. The innovations in `mixtime` are substantial enough to warrant a standalone paper, and so the paper's scope of this 4th topic has narrowed to focus on mixed-temporal data structures and algorithms, and the more applied relevance to temporal reconciliation is being moved to the paper on graph coherency constraints (topic 1).
+
+In addition to the work on temporal data structures, the grammar of temporal graphics (topic 5) has been developed in parallel. The software package `ggtime` has been published to CRAN, and a paper describing the semantic preserving principles underpinning the grammar has been written and submitted to ACM CHI 2026 proceedings but it was unfortunately rejected. The pre-print has been submitted to arXiv which can be found here: <http://arxiv.org/abs/2510.25656>. A reworked paper with a more focused scope on how the semantics of time map to visual elements in the grammar is being prepared for submission to IEEE Transactions on Visualization and Computer Graphics (TVCG).
+
+The ideas underpinning safer statistics with semantic preserving data structures (`vecvec`, `distributional`, `mixtime`, and `graphvec`) was presented at the 2025 Australian Statistical Conference, and my presentation was recognised with an honorable mention for the E J G Pitman Young Statisticians Prize. A similar presentation has been accepted for the 2026 useR! conference, at which I look forward to sharing these ideas in greater specificity with the R community. My work on semantic preserving data visualisation with the grammar of temporal graphics package `ggtime` was presented at the 2025 International Symposium on Forecasting (ISF) and useR! conferences.
+
+Lastly, an additional paper describing the culmination of the prior topics into a tidy forecasting framework (topic 6) is being written for submission to the International Journal of Forecasting (IJF). This submission is targetting a special section on open-source forecasting software, of which I am a guest editor. This paper will describe the extensible forecasting framework that these foundational tools have been designed to support, and will include applications of producing probabilistic cross-temporally coherent forecasts for large collections of time series. The software for this forecasting framework is implemented in the `tsibble`, `fable`, and `fabletools` R packages, which are all published on CRAN.
+
+A summary of thesis progress is given in the progress column of the timeline found in @tbl-timeline.
+
+```{r}
+#| label: tbl-timeline
+#| tbl-cap-location: bottom
+#| tbl-cap: Planned timeline for completing tasks associated with each topic to form the PhD thesis.
+#| echo: false
+tibble::tribble(
+  ~ Chapter, ~ `Target`, ~ Task, ~ Progress,
+  "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2023", "Theory development", "100%",
+  "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2023", "ISF2023 presentation", "100%",
+  "Topic 1: Reconciliation of structured time series forecasts with graphs", "February 2024", "Software development", "100%*",
+  "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2026", "Paper submission", "75%",
+  "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "May 2024", "Theory development", "100%",
+  "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "June 2024", "ISF2024 presentation", "100%",
+  "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "May 2025", "Software development", "100%*",
+  "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "July 2025", "Paper submission", "90%",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "April 2024", "Theory development", "100%",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "July 2024", "useR! presentation", "100%",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "September 2025", "RSAA25 presentation", "100%",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "July 2024", "Software development", "100%*",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "April 2026", "Paper submission", "60%",
+  "Topic 4: Mixed temporal data and operations", "May 2025", "Theory development", "100%",
+  "Topic 4: Mixed temporal data and operations", "July 2025", "ISF2025 presentation", "100%",
+  "Topic 4: Mixed temporal data and operations", "February 2026", "Software development", "100%*",
+  "Topic 4: Mixed temporal data and operations", "May 2026", "Paper submission", "90%",
+  "Topic 5: Grammar of temporal graphics", "February 2025", "ggplot2-extenders presentation", "100%",
+  "Topic 5: Grammar of temporal graphics", "May 2025", "Theory development", "100%",
+  "Topic 5: Grammar of temporal graphics", "June 2025", "ISF2025 workshop", "100%",
+  "Topic 5: Grammar of temporal graphics", "July 2025", "Software development", "100%*",
+  "Topic 5: Grammar of temporal graphics", "August 2025", "JSM 2025 presentation", "100%",
+  "Topic 5: Grammar of temporal graphics", "August 2025", "UseR! 2025 presentation", "100%",
+  "Topic 5: Grammar of temporal graphics", "September 2025", "Paper submission", "80%",
+  "Topic 6: Probabilistic forecasting at scale using tidy data structures", "December 2025", "Theory development", "100%",
+  "Topic 6: Probabilistic forecasting at scale using tidy data structures", "June 2025", "IIF OSF 2025 presentation", "100%",
+  "Topic 6: Probabilistic forecasting at scale using tidy data structures", "June 2026", "Software development", "90%*",
+  "Topic 6: Probabilistic forecasting at scale using tidy data structures", "August 2026", "Paper submission", "10%",
+  # "Topic 5: Probabilistic forecasting at scale using tidy data structures", "March 2026", "Paper submission", "0%",
+  # "PhD Milestones", "February 2024", "Confirmation", "100%",
+  # "PhD Milestones", "February 2025", "Mid-candidature review", "100%",
+  # "PhD Milestones", "February 2026", "Final review", "0%",
+) |> 
+  group_by(Chapter) |> 
+  gt::gt() |> 
+  tab_footnote(
+    footnote = md("\\* Software is never really finished, 100% indicates that the work is ready for publication.")
+  )
+```
+
+
+{{< pagebreak >}}
+
+# Other academic contributions
+
+In addition to the PhD research associated with the thesis described above, I have made several contributions to the academic, open-source, and forecasting communities of note.
+
+<!-- ACEFA -->
+I continue my involvement with the Australia-Aotearoa Consortium for Epidemic Forecasting & Analytics (ACEFA) where I contribute regularly as a statistical advisor, producing weekly evaluations of forecast performance and producing the ensemble forecasts for the consortium's epidemic forecasts during the flu season. As part of this work, I have co-authored several technical reports and papers describing the epidemic forecasting and analysis in Australia and Aotearoa New Zealand. I have also worked on an ARDC grant for expanded funding of ACEFA to fund the development of research software for multi-team epidemic data analytics. As part of this work, I will be developing judgemental forecasting tools for soliciting expert knowledge to improve epidemic forecasting when data is scarce.
+
+<!-- Forecasting -->
+In 2025 I organised a first of its kind IIF Workshop on Open-Source Forecasting (OSF), held in Beijing, China immediately prior ISF 2025. This workshop brought together 30 contributors of open-source forecasting software from around the world for a two-day workshop, where forecasting software developers across R, Python, and Julia shared their latest developments and discussed best practices. A second open-source forecasting workshop is planned for 2027, and I am currently forming the organising committee. Complementing this, my proposal for a [special section on open-source forecasting software](https://www.sciencedirect.com/special-issue/331062/advances-in-open-source-forecasting-software) in the International Journal of Forecasting (IJF) was accepted, and I am serving as lead guest editor alongside co-editors Anastasios Panagiotelis and Tim Januschowski. The call for papers is currently open with a submission deadline of August 2026.
+
+<!-- Open-source -->
+Last year I served as a technical editor for the R Journal, and after seven years of support for the journal I have passed on this role to focus on completing my PhD thesis. I also co-organised the 2025 Workshop Organised by the Monash Business Analytics Team (WOMBAT) with Cynthia Huang, a two-day workshop showcasing statistical software developed within the department alongside invited speakers from the data analysis community. In addition, I co-organised the 2025 NUMBAT Hackathon with Di Cook, Michael Lydeamore, and Cynthia Huang, a three-day event for developing open-source statistical software. The hackathon brought together 30 participants, including faculty and students from Monash and Melbourne Universities, as well as international R Core developers Simon Urbanek (New Zealand) and Heather Turner (United Kingdom).
+
+<!-- Teaching -->
+After ten years of teaching forecasting at Monash, I have opted to step back from teaching in 2026 to allow focused time for completing the thesis. In addition to teaching forecasting and co-developing the advanced R programming course, I have developed several tools during my PhD to support teaching within the department. These tools include the self-directed R learning platform [StartR](https://startr.numbat.space/) which provides interactive programming exercises with automated feedback, and the `moodlequiz` R package for authoring question banks for Moodle quizzes using R Markdown. A paper describing literate programming for creating statistics quizzes with `moodlequiz` has been accepted for publication in the ICOTS 12 proceedings, where I will also be presenting this work in July 2026.
