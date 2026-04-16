@@ -1084,6 +1084,166 @@ Invalid dates can occur when adding irregular cycles to time points. `mixtime` d
 :::
 
 ![](backgrounds/delorean-flux-capacitor-close-up.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Formatting time
+
+<!-- ![](resources/mixtime.svg){.sticker-float-midright} -->
+
+Time is usually formatted with 'strftime'.
+
+::: {.fragment .fade-out fragment-index=3}
+::: {.callout-note}
+## strftime format codes
+
+* `%Y` for year, `%m` for month, `%d` for day
+* `%H` for hour, `%M` for minute, `%S` for second
+* `%z` for timezone offset, `%Z` for timezone name
+
+So we write: `"%Y-%m-%d %H:%M:%S %Z"`  
+to get: `"1985-10-26 01:35:00 PDT"`.
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.callout-question}
+## How would I format an ISO-week date?
+
+As in, YYYY-WW-D (e.g. 1985-W43-6).
+
+::: {.fragment .fade-up fragment-index=2}
+`%G` for ISO year, `%V` for ISO week, `%u` for day of week (1-7)  
+So we write: `"%G-W%V-%u"` to get `"1985-W43-6"`.
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=3}
+::: {.callout-caution}
+## strftime issues
+
+* Very cryptic format codes
+* Format codes vary by operating system
+* Locale-dependent output (e.g. month names)
+* Limited to Gregorian and ISOweek calendars
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/age-barros-rBPOfVqROzY-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Formatting time
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+`mixtime` uses glue-style format strings  
+with more descriptive format codes.
+
+::: {.callout-tip}
+## mixtime format codes
+
+* Linear granules with `{lin(granule)}`
+* Cyclical granules with `{cyc(granule, cycle)}`
+
+::: {.fragment .fade-up}
+
+Where `granule` and `cycle` are:
+
+* time units (e.g. `month`), or
+* time granules (e.g. `month(1L)`).
+
+:::
+
+::: {.fragment .fade-up}
+The calendar is inherited from the object, but can be explicitly specified with `cal_gregorian$month(1L)`.
+
+This also enables mixed-calendar format strings.
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/age-barros-rBPOfVqROzY-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Formatting time
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+::: {.fragment .fade-out fragment-index=1}
+Each chronon has a default format string.
+
+```{r}
+#| echo: true
+date(Sys.Date(), calendar = cal_gregorian)
+date(Sys.Date(), calendar = cal_isoweek)
+date(Sys.Date(), calendar = cal_sym454)
+```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.fragment .fade-out fragment-index=2}
+Custom format strings can be used, e.g.
+:::
+
+```{r}
+#| echo: true
+# Day of year
+format(
+  date(Sys.Date()),
+  format = "{lin(year)} D{cyc(day, year)}"
+)
+
+# Gregorian date (and weekday)
+format(
+  date(Sys.Date()), 
+  format = "{lin(year)}-{cyc(month,year)}-{cyc(day,month)} ({cyc(day, cal_isoweek$week, label = TRUE)})"
+)
+```
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+```{r}
+#| echo: true
+# Gregorian date (and lunar phase emoji)
+fmt_gregorian <- "{lin(year)}-{cyc(month,year)}-{cyc(day,month)}"
+fmt_lunar <- "{with(cal_time_lunar, cyc(phase, month, emoji = TRUE))}"
+format(
+  date(Sys.Date()), 
+  format = paste(fmt_gregorian, fmt_lunar)
+)
+```
+:::
+
+:::
+:::
+
+![](backgrounds/age-barros-rBPOfVqROzY-unsplash.jpg){.image-left}
 ## {}
 
 ::: columns
