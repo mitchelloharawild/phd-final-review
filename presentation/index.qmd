@@ -64,6 +64,10 @@ Supervised by Rob Hyndman and George Athanasopolous
 
 ## {.center}
 
+```{r}
+library(mixtime)
+```
+
 ::: {.r-fit-text style="font-size: 2em;"}
 
 [Tools]{.rn-fragment rn-type=underline rn-color=red rn-strokeWidth=4 rn-padding=2} for forecasting large
@@ -621,6 +625,51 @@ The `mixtime` package simplifies working with time.
 
 ![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
 
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+### Units, granules, & calendars
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Calendars are sets of time units.
+
+::: columns
+::: {.column width="32%"}
+```{r}
+#| echo: true
+cal_gregorian
+```
+:::
+::: {.column width="32%"}
+```{r}
+#| echo: true
+cal_isoweek
+```
+:::
+::: {.column width="32%"}
+```{r}
+#| echo: true
+cal_sym454
+```
+:::
+:::
+
+Time units are functions that make granules.
+
+```{r}
+#| echo: true
+cal_gregorian$month(1L, tz = "America/Los_Angeles")
+```
+:::
+:::
+
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
 
 ## {}
 
@@ -629,9 +678,293 @@ The `mixtime` package simplifies working with time.
 :::
 ::: {.column width="60%"}
 
-### Mixed granularity time vectors
+### Chronons and time points
 
 ![](resources/mixtime.svg){.sticker-float-right}
+
+`mixtime` stores time as chronons since  
+an epoch (like `Date` \& `POSIXct`).
+
+In `mixtime`, the chronon can be any granule.
+
+::: {.callout-tip}
+
+## Granules galore
+
+* `cal_gregorian$second(1L)` for 1 second
+* `cal_gregorian$minute(15L)` for 15 minutes
+* `cal_isoweek$week(2L,tz="Asia/Tokyo")`  
+  for a fortnight in Tokyo
+* `cal_time_lunar$month(1L)` for a lunar cycle
+* `cal_time_solar$day(1L,lat=-37.81,lon=144.96)` for a solar day (sunrise to sunrise) in Melbourne
+
+:::
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Time types: `linear_time()`
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+
+Linear time vectors are created with `linear_time()` in reference to a chronon.
+
+```{r}
+#| echo: true
+linear_time(
+  5777L,
+  chronon = day(1L, tz = "America/Los_Angeles")
+)
+```
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.callout-tip}
+## Helper functions
+
+::: {.fragment .fade-out fragment-index=2}
+
+Quickly create common time points with:
+
+::: {.columns style="width: 500px; display: inline-block;"}
+::: {.column width="50%"}
+* `year()`
+* `yearquarter()`
+* `yearmonth()`
+:::
+::: {.column width="50%"}
+* `yearweek()`
+* `date()`
+* `datetime()`
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+
+For example...
+
+```{r}
+#| echo: true
+yearmonth("1985-10-26", tz = "America/Los_Angeles")
+```
+
+:::
+:::
+
+:::
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Time types: `cyclical_time()`
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Cyclical time vectors are created with `cyclical_time()` in reference to a chronon.
+
+```{r}
+#| echo: true
+cyclical_time(
+  "1985-10-26",
+  chronon = month(1L, tz = "America/Los_Angeles"),
+  cycle = year(1L, tz = "America/Los_Angeles")
+)
+```
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.callout-tip}
+## Helper functions
+
+::: {.fragment .fade-out fragment-index=2}
+
+Quickly create common cyclical time points with:
+
+::: {.columns style="width: 500px; display: inline-block;"}
+::: {.column width="50%"}
+* `month_of_year()`
+* `week_of_year()`
+* `day_of_year()`
+:::
+::: {.column width="50%"}
+* `day_of_month()`
+* `day_of_week()`
+* `time_of_day()`
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+
+For example...
+
+```{r}
+#| echo: true
+day_of_week("1985-10-26", tz = "America/Los_Angeles")
+```
+
+:::
+:::
+
+:::
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Time types: `duration()`
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Duration vectors are created with `duration()` in reference to a chronon.
+
+```{r}
+#| echo: true
+duration(
+  3L,
+  chronon = year(1L, tz = "Australia/Melbourne"),
+)
+```
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.callout-tip}
+## Helper functions
+
+::: {.fragment .fade-out fragment-index=2}
+
+Quickly create common time durations with:
+
+::: {.columns style="width: 500px; display: inline-block;"}
+::: {.column width="50%"}
+* `years()`
+* `quarters()`
+* `months()`
+* `weeks()`
+:::
+::: {.column width="50%"}
+* `days()`
+* `hours()`
+* `minutes()`
+* `seconds()`
+:::
+:::
+:::
+
+
+::: {.fragment .fade-up fragment-index=2}
+
+For example...
+
+```{r}
+#| echo: true
+months(3L, tz = "Australia/Melbourne")
+```
+
+:::
+:::
+
+:::
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Time types: `ivs::iv()`
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Time intervals are no different from  
+interval vectors - another type of *semantic vector* that is implemented in the `ivs` R package by @vaughanIvsIntervalVectors2022.
+
+```{r}
+#| echo: true
+library(ivs)
+iv(
+  start = date("1955-11-12", tz = "America/Los_Angeles"),
+  end = date("1985-10-26", tz = "America/Los_Angeles")
+)
+```
+
+`ivs::iv()` checks thart `start < end`. Cyclical time and durations can also be used.
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Continuous and discrete time
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Continuous time allows for fractional chronons, discrete time does not.
+
+```{r}
+#| echo: true
+date(
+  "2026-04-17 09:55:00", 
+  tz = "Australia/Melbourne", 
+  discrete = FALSE
+)
+```
+
+::: {.fragment .fade-up}
+
+::: {.callout-tip}
+## Integers and doubles
+
+
+All time types suport continuous \& discrete time models.
+
+Internally, 
+
+* discrete time is stored as integers (1 day = `1L`)
+* continuous time is stored as doubles (50% of day = `0.5`)
+
+:::
+:::
 :::
 :::
 
