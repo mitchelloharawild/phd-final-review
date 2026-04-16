@@ -1244,6 +1244,230 @@ format(
 :::
 
 ![](backgrounds/age-barros-rBPOfVqROzY-unsplash.jpg){.image-left}
+
+## {.center .fragment-remove}
+
+::: {style="font-size: 1.5em;"}
+and finally... [mixed temporal granularity 🎉]{.fragment fragment-index=1}
+
+::: {.fragment .fade-up fragment-index=2}
+::: {.fragment .fade-out fragment-index=4}
+```{r}
+#| echo: true
+c(
+  date("1985-10-26"), 
+  yearweek("1985-10-26"),
+  year(1985L)
+)
+```
+::: {.fragment .fade-up fragment-index=3}
+![](resources/wow.gif)
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=4}
+```{r}
+#| echo: true
+c(
+  date("1985-10-26", tz = "America/Los_Angeles"), 
+  yearweek("1985-10-26", tz = "Australia/Melbourne"),
+  year(1985L, tz = "Asia/Tokyo")
+)
+```
+
+![](resources/wow.gif)
+:::
+
+:::
+
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Application - Australian CPI
+
+::: {.fragment .fade-out fragment-index=1}
+Last year, the ABS started reporting CPI **monthly** instead of **quarterly**.
+
+Monthly records only go back to **April 2024**, while quarterly records start in **Q3 1948**.
+:::
+
+::: {.callout}
+
+## 🦸 Mixed granularity vectors
+
+With `mixtime`, these two data sets can be combined.
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.fragment .fade-out fragment-index=2}
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| cache: true
+#| echo: true
+readabs::read_abs(series_id="A2325846C") |> 
+  dplyr::transmute(
+    Time = yearquarter(date), 
+    CPI = value
+  ) -> cpi_qtr
+cpi_qtr
+```
+:::
+::: {.column width="50%"}
+
+```{r}
+#| cache: true
+#| echo: true
+readabs::read_abs(series_id="A130393720C") |> 
+  dplyr::transmute(
+    Time = yearmonth(date), 
+    CPI = value
+  ) -> cpi_mth
+cpi_mth
+```
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+
+```{r}
+#| echo: true
+aus_cpi <- dplyr::bind_rows(
+  Quarterly = cpi_qtr,
+  Monthly = cpi_mth,
+  .id = "Chronon"
+)
+```
+
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: true
+head(aus_cpi) 
+```
+:::
+::: {.column width="50%"}
+
+```{r}
+#| echo: true
+tail(aus_cpi)
+```
+:::
+:::
+
+:::
+
+
+
+:::
+:::
+:::
+
+
+![](backgrounds/jan-sents-MT2E8NkQdWE-unsplash.jpg){.image-right}
+
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Application - Australian CPI
+
+![](resources/ggtime.svg){.sticker-float-midright}
+
+```{r}
+#| echo: true
+library(ggplot2)
+library(ggtime)
+library(dplyr)
+aus_cpi |> 
+  filter(Time >= year(2020)) |> 
+  ggplot() +
+  aes(x = Time, y = CPI, group = Chronon) +
+  geom_line()
+```
+:::
+:::
+
+![](backgrounds/jan-sents-MT2E8NkQdWE-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Application - Aggregation
+
+![](resources/tsibble.svg){.sticker-float-midright}
+
+`tsibble::aggregate_index()`  
+aggregates time to coarser granularities.
+
+::: {.fragment .fade-out fragment-index=1}
+```{r}
+#| echo: true
+library(tsibble)
+tourism
+```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+```{r}
+#| echo: true
+library(tsibble)
+tourism |> 
+  aggregate_index(
+    list(quarter(1L), year(1L)), 
+    Trips = sum(Trips)
+  )
+```
+:::
+
+
+:::
+:::
+
+![](backgrounds/jan-sents-MT2E8NkQdWE-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Application - Aggregation
+
+![](resources/tsibble.svg){.sticker-float-midright}
+
+Combined with `aggregate_key()`,  
+we can aggregate cross-temporally
+
+```{r}
+#| echo: true
+library(tsibble)
+tourism |> 
+  aggregate_key(
+    (State / Region) * Purpose,
+    Trips = sum(Trips)
+  ) |> 
+  aggregate_index(
+    list(quarter(1L), year(1L)), 
+    Trips = sum(Trips)
+  )
+```
+
+
+:::
+:::
+
+![](backgrounds/jan-sents-MT2E8NkQdWE-unsplash.jpg){.image-right}
 ## {}
 
 ::: columns
