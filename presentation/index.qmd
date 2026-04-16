@@ -1,0 +1,65 @@
+---
+from: markdown+emoji
+execute:
+  cache: true
+  keep-md: true
+resources:
+  - "resources"
+filters:
+  - custom-callouts
+  - timeline
+  - roughnotation
+  - more-fragments
+format: 
+  letterbox-revealjs:
+    theme: custom.scss
+    css: [timeline.css]
+    progress: false
+    menu: false
+    width: 1280
+    height: 720
+    include-after-body: animate.html
+callout-appearance: simple
+# bibliography: citations.yaml
+---
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+::: {.title data-id="title"}
+PhD Milestone Presentation
+
+Final Review
+:::
+
+::: {.dateplace}
+17th April 2026
+:::
+
+Mitchell O'Hara-Wild, Monash University
+
+::: {.smaller}
+Supervised by Rob Hyndman and George Athanasopolous
+:::
+
+::: {.callout-link}
+
+## Useful links
+
+![](resources/forum.svg){.icon} [social.mitchelloharawild.com](https://social.mitchelloharawild.com/)
+
+![](resources/projector-screen-outline.svg){.icon} [slides.mitchelloharawild.com/phd-final-review](https://slides.mitchelloharawild.com/phd-final-review)
+
+![](resources/github.svg){.icon} [mitchelloharawild/phd-final-review](https://github.com/mitchelloharawild/phd-final-review)
+
+:::
+
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
