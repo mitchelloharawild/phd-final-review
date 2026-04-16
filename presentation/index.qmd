@@ -970,6 +970,120 @@ Internally,
 
 ![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
+
+## {}
+
+::: columns
+::: {.column width="60%"}
+
+### Manipulating time
+
+![](resources/mixtime.svg){.sticker-float-midright}
+
+Arithmetic can manipulate time.
+
+```{r}
+#| echo: true
+present <- date("1985-10-26", tz = "America/Los_Angeles")
+past <- date("1955-11-05", tz = "America/Los_Angeles")
+present - past
+```
+
+```{r}
+#| echo: true
+#| eval: false
+past + days(7L)
+```
+
+```{r}
+date("1955-11-12", tz = "America/Los_Angeles")
+```
+
+Summary statistics can also be calculated.
+
+```{r}
+#| echo: true
+dates <- date(c("1955-11-05", "1985-10-26"), tz = "America/Los_Angeles")
+min(dates)
+max(dates)
+```
+
+:::
+:::
+
+![](backgrounds/delorean-flux-capacitor-close-up.jpg){.image-right}
+
+
+## {}
+
+::: columns
+::: {.column width="60%"}
+
+### Rounding time
+
+![](resources/mixtime.svg){.sticker-float-midright}
+
+Time can be rounded to any granularity.
+
+```{r}
+#| echo: true
+day <- date("1985-10-26", tz = "America/Los_Angeles")
+time_round(day, months(1L))
+```
+
+::: {.fragment .fade-up}
+
+The floor and ceiling can also be calculated.
+
+```{r}
+#| echo: true
+time_floor(day, weeks(1L))
+time_ceiling(day, years(1L))
+```
+:::
+:::
+:::
+
+![](backgrounds/delorean-flux-capacitor-close-up.jpg){.image-right}
+
+
+## {}
+
+::: columns
+::: {.column width="60%"}
+
+### Time sequences
+
+![](resources/mixtime.svg){.sticker-float-midright}
+
+`seq()` makes sequences by durations.
+
+```{r}
+#| echo: true
+#| warning: true
+seq(
+  date("2020-01-31"), 
+  length.out = 6,
+  by = months(1L)
+)
+```
+
+::: {.fragment .fade-up}
+
+::: {.callout-important}
+
+## Invalid dates
+
+Invalid dates can occur when adding irregular cycles to time points. `mixtime` detects these occurances.
+
+(e.g. `"2020-01-31" + 1 month` → `"2020-02-31"`). 
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/delorean-flux-capacitor-close-up.jpg){.image-right}
 ## {}
 
 ::: columns
