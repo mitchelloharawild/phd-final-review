@@ -20,7 +20,7 @@ format:
     height: 720
     include-after-body: animate.html
 callout-appearance: simple
-# bibliography: citations.yaml
+bibliography: citations.yaml
 ---
 
 ## {}
@@ -465,3 +465,144 @@ This data structure is very inefficient, but allows easy access to (and manipula
 | Mixed granularity   | ❌   | ❌     | ❌       | ❌        | ✅        |
 
 (⚠️ Gregorian calendar only)
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+### Why do we need `mixtime`?
+
+::: {.center .fragment .fade-out fragment-index=1}
+
+![](resources/xkcd-standards.png)
+
+*<https://xkcd.com/927/>*
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+Existing time objects use single granularities.
+
+::: {.callout-note}
+## We often need to *mix time* granularities together
+
+* Temporal reconciliation
+* Changing observation frequency
+* Combining different data sources
+:::
+
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+::: {.callout-tip}
+
+## While we're here, let's make it good!
+
+::: {.incremental}
+
+* Consistent (including timezones for all!)
+* Efficient (fast and small memory footprint)
+* Multi-calendar (not just Gregorian)
+* Extensible (to prevent the 16th competing standard)
+
+:::
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/andrik-langfield-0rTCXZM7Xfo-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Temporal theory and terminology
+
+::: center
+
+![Sourced from @aignerVisualizationTimeOrientedData2023](resources/aigner-discrete-granularities.svg){style="width: 100%;"}
+:::
+
+::: {.callout-note}
+
+## Terminology
+
+::: incremental
+
+* A **time unit** is a named unit of time (e.g. day, year).
+* A **time granule** is a time unit and value (e.g. 2 weeks).
+* A **chronon** is the finest granule of discrete time models.
+* A **cycle** is a coarser granule that loops time chronons.
+* A **granularity** is a partition of time by granules.
+* A **calendar** is a system of time units and their relation.
+
+:::
+
+:::
+
+:::
+:::
+
+![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+### Temporal theory and terminology
+
+::: {.fragment .fade-out fragment-index=6}
+::: {.callout-note}
+
+## Time types
+
+
+* [**Linear time** is linear and unbounded (e.g. dates).]{.fragment .fade-up fragment-index=1}
+* [**Cyclical time** repeats in cycles (e.g. day of week).]{.fragment .fade-up fragment-index=2}
+* [**Time durations** are lengths of time (e.g. 3 months).]{.fragment .fade-up fragment-index=3}
+* [**Time intervals** measure time between two points.]{.fragment .fade-up fragment-index=4}
+
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=5}
+::: {.callout-note}
+
+## Time models
+
+* **Discrete** time models have indivisible chronons.
+* **Continuous** time models allow fractional chronons.
+
+[Mapping discrete time to continuous time (or a more precise chronon) introduces *temporal indeterminancy*.]{.fragment .fade-up fragment-index=2}
+
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=6}
+::: {.callout-note}
+
+## Time systems
+
+* **Civil time** is based on local laws (time zones)
+* **Astronomical time** is based on astronomy (sun, moon)
+
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=7}
+::: {.callout-important}
+## Time is NOT simple!
+
+The `mixtime` package simplifies working with time.
+
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
