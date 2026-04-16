@@ -9,11 +9,9 @@ filters:
   - custom-callouts
   - timeline
   - roughnotation
-  - more-fragments
 format: 
   letterbox-revealjs:
     theme: custom.scss
-    css: [timeline.css]
     progress: false
     menu: false
     width: 1280
@@ -622,3 +620,77 @@ The `mixtime` package simplifies working with time.
 :::
 
 ![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
+
+## {.fragment-remove}
+
+::: {.fragment .fade-out fragment-index=4 style="margin-top: auto;"}
+### Path to PhD
+:::
+
+::: {.timeline .vertical .fragment-conveyor}
+::: {.event .fragment fragment-index=1 data-label="April"}
+✅ Final milestone presentation  
+🕰️ Submit mixtime paper to JCGS
+:::
+::: {.event .fragment fragment-index=2 data-label="May"}
+📊 Analyse graph pruning data for 2nd paper  
+🧑‍💻 Utilise mixtime in other packages  
+📈 Submit ggtime paper to TVCG  
+🍀 Submit distributional paper to R Journal
+:::
+::: {.event .fragment fragment-index=3 data-label="June"}
+🕸️ Submit graph-temporal coherency paper to JCGS
+:::
+
+::: {.event .fragment fragment-index=4 data-label="July"}
+📢 Present research at ISF, useR!, and ICOTS  
+✂️ Submit graph pruning paper to IJF
+:::
+
+::: {.event .fragment fragment-index=5 data-label="August"}
+🔮 Submit fable paper to IJF OSF  
+📚 Compile papers into the thesis
+:::
+
+::: {.event .fragment fragment-index=6 data-label="September"}
+🎓 Finalise and submit thesis  
+[🎉 Celebrate (and sleep 💤)]{.fragment}
+:::
+:::
+
+![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
+
+## Thanks for your time!
+
+::: columns
+::: {.column width="60%"}
+
+::: {.callout-tip}
+## Final remarks
+
+::: incremental
+* Good design makes complicated things accessible.
+* Statistical software with semantic vectors is safer.
+* Try mixtime (and distributional)! Maybe not vecvec.
+* Thanks to all who have supported my PhD journey.
+:::
+:::
+
+::: {.callout-link}
+
+## Useful links
+
+![](resources/forum.svg){.icon} [social.mitchelloharawild.com](https://social.mitchelloharawild.com/)
+
+![](resources/projector-screen-outline.svg){.icon} [slides.mitchelloharawild.com/phd-final-review](https://slides.mitchelloharawild.com/phd-final-review)
+
+![](resources/github.svg){.icon} [mitchelloharawild/phd-final-review](https://github.com/mitchelloharawild/phd-final-review)
+
+:::
+
+:::
+:::
+
+![](backgrounds/meric-dagli-7NBO76G5JsE-unsplash.jpg){.image-right}
+
+## References
