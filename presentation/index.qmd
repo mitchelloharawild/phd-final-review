@@ -1468,6 +1468,216 @@ tourism |>
 :::
 
 ![](backgrounds/jan-sents-MT2E8NkQdWE-unsplash.jpg){.image-right}
+
+## {.center .fragment-remove}
+
+::: {style="font-size: 1.5em;"}
+But... how?!
+
+🤯
+:::
+
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+### Timezones and Astronomy
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Two primitive time units implement timezone and astronomical properties.
+
+
+::: columns
+::: {.column width="48%"}
+```{r}
+#| echo: true
+mt_tz_unit
+```
+:::
+::: {.column width=482%"}
+```{r}
+#| echo: true
+mt_loc_unit
+```
+:::
+:::
+
+:::
+:::
+
+
+![](backgrounds/zoltan-tasi-CLJeQCr2F_A-unsplash.jpg){.image-left}
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="62%"}
+### Timezones and Astronomy
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+Calendars build upon base calendars.
+
+::: columns
+::: {.column width="33%"}
+```{r}
+#| echo: true
+cal_time_civil
+```
+:::
+::: {.column width="33%"}
+```{r}
+#| echo: true
+cal_time_solar_sunrise
+```
+:::
+::: {.column width="32%"}
+```{r}
+#| echo: true
+cal_time_lunar
+```
+:::
+:::
+
+![](resources/calendar_algebra.svg)
+
+
+:::
+:::
+
+
+![](backgrounds/zoltan-tasi-CLJeQCr2F_A-unsplash.jpg){.image-left}
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="62%"}
+### Calendrical Calculations
+
+![](resources/mixtime.svg){.sticker-float-right}
+
+![](resources/calendar_algebra.svg)
+
+::: {.fragment .fade-out fragment-index=1}
+Time units define their cardinality between adjacent granules.
+
+```{r}
+#| label: cardinality-hours-in-day
+#| echo: true
+chronon_cardinality(
+  cal_gregorian$hour(1L),
+  cal_gregorian$day(1L)
+)
+```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.fragment .fade-out fragment-index=2}
+Cardinality methods are traversed across the graph to compute all cardinality pairs.
+
+```{r}
+#| label: cardinality-seconds-in-day
+#| echo: true
+chronon_cardinality(
+  cal_gregorian$second(1L),
+  cal_gregorian$day(1L)
+)
+```
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+Irregular cardinalities (e.g. days in month) require a time point.
+
+```{r}
+yearmonth <- mixtime::yearmonth
+yearweek <- mixtime::yearweek
+```
+```{r}
+#| label: cardinality-days-in-month
+#| echo: true
+chronon_cardinality(
+  cal_gregorian$day(1L),
+  cal_gregorian$month(1L),
+  at = yearmonth("2020-02-01")
+)
+```
+:::
+
+Adjacent units with irregular cardinality also require a divmod function for conversions.
+
+:::
+:::
+
+![](backgrounds/zoltan-tasi-CLJeQCr2F_A-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="62%"}
+### Mixed granularity vectors
+
+![](resources/vecvec.svg){.sticker-float-right}
+
+To enable mixed-type vectors in R,  
+I've created `vecvec` - vectors of vectors.
+
+```{r}
+#| echo: true
+library(vecvec)
+vecvec(
+  month.abb, 
+  rnorm(10),
+  0i ^ (-3:3)
+)
+```
+
+[Outside of semantic vectors, `vecvec` is a bad idea for data analysis - it's like Excel but for R.]{.fragment}
+
+:::
+:::
+
+![](backgrounds/zoltan-tasi-CLJeQCr2F_A-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="62%"}
+### Mixed granularity vectors
+
+![](resources/vecvec.svg){.sticker-float-right}
+
+A `mixtime` is a mixed-type time vector.
+
+```{r}
+#| echo: true
+str(
+  c(
+    yearmonth("1989-10-26", tz = "America/Los_Angeles"),
+    yearweek("1989-10-26", tz = "Australia/Melbourne")
+  )
+)
+```
+
+:::
+:::
+
+![](backgrounds/zoltan-tasi-CLJeQCr2F_A-unsplash.jpg){.image-left}
+
 ## {}
 
 ::: columns
