@@ -286,3 +286,182 @@ Mixed granularity time series with `mixtime`,
 the grammar of temporal graphics and `ggtime`.
 :::
 :::
+
+## {}
+
+::: columns
+::: {.column width="60%"}
+
+### Tumultuous time
+
+Time seems simple - continuous and ordinal.
+
+In practice, time is complex - resulting in many different data structures to represent:
+
+[📅 Calendar systems]{.fragment}  
+[🗺️ Time zones (and daylight savings time)]{.fragment}  
+[⏱️ Temporal granularities]{.fragment}  
+[🕰️ Continuous and discrete time]{.fragment}  
+[🔁 Linear and cyclical time]{.fragment}  
+[📏 Durations and intervals]{.fragment}  
+[🧭 and more!]{.fragment}  
+
+[There's >20 R packages for representing time!]{.fragment}
+
+:::
+:::
+
+![](backgrounds/meghan-hessler-Bn3GRSXWp3A-unsplash.jpg){.image-right}
+
+
+## {}
+
+::: columns
+::: {.column width="60%"}
+
+### Time in base R
+
+There are three main ways to store time.
+
+* Time sequences (start, length, frequency)
+* Time points (time units since an epoch)
+* Time components (year, month, day, ...)
+
+::: {.fragment .fade-up}
+
+R uses all three of these representations:
+
+* `ts` objects are time sequences
+* `POSIXct`/`Date` objects are time points
+* `POSIXlt` objects are time components
+:::
+:::
+:::
+
+![](backgrounds/meghan-hessler-Bn3GRSXWp3A-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+
+### Time in R: `ts`
+
+A `ts` object is *very* efficient (but limited).
+
+::: {.fragment .fade-out fragment-index=1}
+
+```{r}
+#| echo: true
+ts(
+  rnorm(12),
+  start = c(2020, 1),
+  end = c(2022, 4),
+  frequency = 4
+)
+```
+
+Great for regular time series, with integer frequencies (e.g. months over years).
+
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+
+```{r}
+#| echo: true
+ts(
+  rnorm(10),
+  start = c(2020, 1),
+  frequency = 365.25
+)
+```
+
+Terrible for irregular time series with non-integer frequencies (i.e. <= weekly in years).
+
+:::
+
+:::
+:::
+
+![](backgrounds/meghan-hessler-Bn3GRSXWp3A-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+
+### Time in R: `Date` and `POSIXct`
+
+`Date` and `POSIXct` objects are days and seconds since Unix epoch (1970-01-01).
+
+```{r}
+#| echo: true
+.Date(5777)
+.POSIXct(499163700, tz = "America/Los_Angeles")
+```
+
+Time stored in this way is space efficient, supports irregular time series, and can handle time zones.
+
+:::
+:::
+
+![](backgrounds/meghan-hessler-Bn3GRSXWp3A-unsplash.jpg){.image-right}
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+
+### Time in R: `POSIXlt`
+
+`POSIXlt` objects are lists of time components (year, month of year, day of month, ...).
+
+```{r}
+#| echo: true
+.POSIXlt(list(
+  sec = 0, min = 35L, hour = 1L,
+  mday = 26L, mon = 9L, year = 85L, 
+  wday = 6L, yday = 298L, isdst = 1L,
+  zone = "PDT", gmtoff = -25200L),
+  tz = "America/Los_Angeles"
+)
+```
+
+This data structure is very inefficient, but allows easy access to (and manipulation of) time components.
+
+:::
+:::
+
+![](backgrounds/meghan-hessler-Bn3GRSXWp3A-unsplash.jpg){.image-right}
+
+
+## {.center}
+
+| Aspect              | `ts` | `Date` | `POSIXct` | `POSIXlt` |
+|---------------------|------|--------|-----------|-----------|
+| Memory efficient    | ✅   | ✅     | ✅       | ❌        |
+| Compute cost        | ✅   | ✅     | ✅       | ❌        |
+| Irregular times     | ❌   | ✅     | ✅       | ✅        |
+| Time zones          | ❌   | ❌     | ✅       | ✅        |
+| Calendars           | ❌   | ⚠️     | ⚠️       | ⚠️        |
+| Granularity support | ✅   | ❌     | ❌       | ❌        |
+| Mixed granularity   | ❌   | ❌     | ❌       | ❌        |
+
+(⚠️ Gregorian calendar only)
+
+
+## {.center}
+
+| Aspect              | `ts` | `Date` | `POSIXct` | `POSIXlt` | `mixtime` |
+|---------------------|------|--------|-----------|-----------|-----------|
+| Memory efficient    | ✅   | ✅     | ✅       | ❌        | ✅        |
+| Compute cost        | ✅   | ✅     | ✅       | ❌        | ✅        |
+| Irregular times     | ❌   | ✅     | ✅       | ✅        | ✅        |
+| Time zones          | ❌   | ❌     | ✅       | ✅        | ✅        |
+| Calendars           | ❌   | ⚠️     | ⚠️       | ⚠️        | ✅        |
+| Granularity support | ✅   | ❌     | ❌       | ❌        | ✅        |
+| Mixed granularity   | ❌   | ❌     | ❌       | ❌        | ✅        |
+
+(⚠️ Gregorian calendar only)
