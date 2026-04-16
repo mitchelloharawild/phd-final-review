@@ -234,3 +234,55 @@ collections of time series
 ![](resources/clocks/garden-melbourne.jpg){.fragment}
 
 :::
+
+## {.center}
+
+[[Where]{.rn-fragment rn-type=strike-through rn-color=red rn-strokeWidth=20 rn-index=1} do I begin?]{style="font-size: 3em;"}
+
+## {.center}
+
+[*When* do I begin?]{style="font-size: 3em;"}
+
+## {.center}
+
+::: {.timeline .horizontal .fragment-slide}
+::: {.event data-label="23 Apr 1997"}
+plot.ts() is included in R's 'first' release (v0.49).
+
+```{r}
+#| echo: true
+plot(USAccDeaths)
+```
+:::
+
+::: {.event data-label="16 Feb 2016" .fragment fragment-index=1}
+I add ggplot2 plot functions in the `forecast` package.
+
+```{r}
+#| echo: true
+library(forecast)
+USAccDeaths |> 
+  autoplot()
+```
+:::
+
+::: {.event data-label="28 Aug 2019" .fragment fragment-index=2}
+I developed `feasts` to plot `tsibble` objects.
+
+```{r}
+#| echo: true
+library(feasts)
+USAccDeaths |>
+   as_tsibble() |> 
+   autoplot()
+```
+:::
+
+::: {.event data-label="Today" .fragment fragment-index=3}
+Mixed granularity time series with `mixtime`,
+
+&
+
+the grammar of temporal graphics and `ggtime`.
+:::
+:::
