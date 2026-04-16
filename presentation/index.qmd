@@ -63,3 +63,174 @@ Supervised by Rob Hyndman and George Athanasopolous
 
 ![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
 
+
+## {.center}
+
+::: {.r-fit-text style="font-size: 2em;"}
+
+[Tools]{.rn-fragment rn-type=underline rn-color=red rn-strokeWidth=4 rn-padding=2} for forecasting large
+
+collections of time series
+:::
+
+## {}
+
+::: {.r-stack}
+![](resources/thesis-title-1.svg){.image-full .fragment .fade-out fragment-index=9}
+
+![](resources/thesis-title-2.svg){.image-full .fragment fragment-index=1}
+
+[![](resources/thesis-title-3.svg){.image-full .fragment fragment-index=2}]{.fragment .fade-out fragment-index=9}
+
+[![](resources/thesis-title-4.svg){.image-full .fragment fragment-index=3}]{.fragment .fade-out fragment-index=9}
+
+[![](resources/thesis-title-5.svg){.image-full .fragment fragment-index=4}]{.fragment .fade-out fragment-index=9}
+
+[![](resources/thesis-title-6.svg){.image-full .fragment fragment-index=5}]{.fragment .fade-out fragment-index=9}
+
+[![](resources/thesis-title-7.svg){.image-full .fragment fragment-index=6}]{.fragment .fade-out fragment-index=9}
+
+![](resources/thesis-title-8.svg){.image-full .fragment fragment-index=7}
+
+![](resources/thesis-title-9.svg){.image-full .fragment fragment-index=8}
+
+![](resources/thesis-title-10.svg){.image-full .fragment fragment-index=9}
+:::
+
+
+## {.fragment-remove}
+
+::: columns
+::: {.column width="60%"}
+
+### Calendar systems and algorithms
+
+::: {.fragment .fade-out fragment-index=1}
+> One of the most fascinating books I've read all year. Takes chronology into the computer age with impressive erudition and elan.
+> 
+> [...]
+> 
+> A must for everyone who worries about days, months, years – and why they never quite fit.
+> 
+> *Ian Stewart*
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+
+> The goal of calcal is to do calendrical calculations, based on the algorithms described in Reingold and Dershowitz (2018) *Calendrical Calculations: The Ultimate Edition*.
+>
+> *Rob Hyndman*
+
+![](resources/calcal.svg){.sticker-float-right style="top: 5em;"}
+
+:::
+
+::: {.fragment .fade-up fragment-index=3 style = "padding-top: 2em;"}
+
+> "But can we do better?"
+>
+> *Me* 🤓
+
+![](resources/mixtime.svg){.sticker-float-right style="top: 2em;"}
+
+:::
+
+:::
+:::
+
+![](backgrounds/calendrical-calculations.jpg){.image-right}
+
+## {.center}
+
+::: {.r-fit-text}
+
+... and so begun,
+
+[my obsession with time]{.fragment .fade-up}
+:::
+
+[(as a self-indulgent PhD travel montage)]{.fragment .fade-up style="font-size: 0.8em;"}
+
+## {}
+
+<!-- ### Clocks of the world -->
+
+::: {.r-stack}
+
+![](resources/clocks/title.svg){.fragment}
+
+![](resources/clocks/sundial-monash.jpg){.fragment}
+
+![](resources/clocks/sundial-sydney.jpg){.fragment}
+
+![](resources/clocks/sundial-beijing-forbidden-city.jpg){.fragment}
+
+![](resources/clocks/sundial-samrat-yantra.jpg){.fragment}
+
+![](resources/clocks/astro-jantar-mantar.jpg){.fragment}
+
+![](resources/clocks/astro-rashivalaya-yantra-simha.jpg){.fragment}
+
+![](resources/clocks/astro-kapali-yantra.jpg){.fragment}
+
+![](resources/clocks/astro-cosmos.jpg){.fragment}
+
+![](resources/clocks/astro-planetary.jpg){.fragment}
+
+![](resources/clocks/sound-bells.jpg){.fragment}
+
+![](resources/clocks/sound-drum.jpg){.fragment}
+
+![](resources/clocks/sound-call-to-prayer.jpg){.fragment}
+
+![](resources/clocks/building-0.jpg){.fragment}
+
+![](resources/clocks/building-1.jpg){.fragment}
+
+![](resources/clocks/building-2.jpg){.fragment}
+
+![](resources/clocks/building-3.jpg){.fragment}
+
+![](resources/clocks/building-4.jpg){.fragment}
+
+![](resources/clocks/building-5.jpg){.fragment}
+
+![](resources/clocks/building-6.jpg){.fragment}
+
+![](resources/clocks/building-7.jpg){.fragment}
+
+![](resources/clocks/building-8.jpg){.fragment}
+
+![](resources/clocks/building-9.jpg){.fragment}
+
+![](resources/clocks/building-10.jpg){.fragment}
+
+![](resources/clocks/building-11.jpg){.fragment}
+
+![](resources/clocks/building-12.jpg){.fragment}
+
+![](resources/clocks/building-timesq.jpg){.fragment}
+
+![](resources/clocks/digital-changi.jpg){.fragment}
+
+![](resources/clocks/digital-nyc-ferry.jpg){.fragment}
+
+![](resources/clocks/digital-nyc-metro.jpg){.fragment}
+
+![](resources/clocks/digital-tren-italia.jpg){.fragment}
+
+![](resources/clocks/lasers-jan1.jpg){.fragment}
+
+![](resources/clocks/fireworks-july4.jpg){.fragment}
+
+![](resources/clocks/fireworks-cny.jpg){.fragment}
+
+![](resources/clocks/fireworks-dragon-year.jpg){.fragment}
+
+![](resources/clocks/garden-innsbruck.jpg){.fragment}
+
+![](resources/clocks/garden-perth.jpg){.fragment}
+
+![](resources/clocks/garden-melbourne.jpg){.fragment}
+
+:::
