@@ -484,6 +484,22 @@ This data structure is very inefficient, but allows easy access to (and manipula
 ::: {.fragment .fade-up fragment-index=1}
 Existing time objects use single granularities.
 
+::: {.fragment .fade-out fragment-index=4}
+::: {.callout-question}
+## How do you represent monthly data in R?
+
+::: {.fragment fragment-index=2}
+It is common practice to use `Date` with the day of month 1.
+
+`"October 1985"` → `"1985-10-01"`
+
+What about quarterly data? What problems might arise?
+:::
+:::
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=3}
 ::: {.callout-note}
 ## We often need to *mix time* granularities together
 
@@ -494,7 +510,7 @@ Existing time objects use single granularities.
 
 :::
 
-::: {.fragment .fade-up fragment-index=2}
+::: {.fragment .fade-up fragment-index=4}
 ::: {.callout-tip}
 
 ## While we're here, let's make it good!
