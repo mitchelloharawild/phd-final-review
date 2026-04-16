@@ -199,7 +199,7 @@ tibble::tribble(
   "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2023", "Theory development", "100%",
   "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2023", "ISF2023 presentation", "100%",
   "Topic 1: Reconciliation of structured time series forecasts with graphs", "February 2024", "Software development", "100%*",
-  "Topic 1: Reconciliation of structured time series forecasts with graphs", "June 2026", "Paper submission", "75%",
+  "Topic 1: Reconciliation of structured time series forecasts with graphs", "July 2026", "Paper submission", "75%",
   "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "May 2024", "Theory development", "100%",
   "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "June 2024", "ISF2024 presentation", "100%",
   "Topic 2: Forecasting quality over quantity: pruning large collections of coherent time series", "May 2025", "Software development", "100%*",
@@ -208,18 +208,18 @@ tibble::tribble(
   "Topic 3: Statistical computing with vectorised operations on distributions", "July 2024", "useR! presentation", "100%",
   "Topic 3: Statistical computing with vectorised operations on distributions", "September 2025", "RSAA25 presentation", "100%",
   "Topic 3: Statistical computing with vectorised operations on distributions", "July 2024", "Software development", "100%*",
-  "Topic 3: Statistical computing with vectorised operations on distributions", "April 2026", "Paper submission", "60%",
+  "Topic 3: Statistical computing with vectorised operations on distributions", "May 2026", "Paper submission", "50%",
   "Topic 4: Mixed temporal data and operations", "May 2025", "Theory development", "100%",
   "Topic 4: Mixed temporal data and operations", "July 2025", "ISF2025 presentation", "100%",
-  "Topic 4: Mixed temporal data and operations", "February 2026", "Software development", "100%*",
-  "Topic 4: Mixed temporal data and operations", "May 2026", "Paper submission", "90%",
+  "Topic 4: Mixed temporal data and operations", "February 2026", "Software development", "90%*",
+  "Topic 4: Mixed temporal data and operations", "April 2026", "Paper submission", "70%",
   "Topic 5: Grammar of temporal graphics", "February 2025", "ggplot2-extenders presentation", "100%",
   "Topic 5: Grammar of temporal graphics", "May 2025", "Theory development", "100%",
   "Topic 5: Grammar of temporal graphics", "June 2025", "ISF2025 workshop", "100%",
   "Topic 5: Grammar of temporal graphics", "July 2025", "Software development", "100%*",
   "Topic 5: Grammar of temporal graphics", "August 2025", "JSM 2025 presentation", "100%",
   "Topic 5: Grammar of temporal graphics", "August 2025", "UseR! 2025 presentation", "100%",
-  "Topic 5: Grammar of temporal graphics", "September 2025", "Paper submission", "80%",
+  "Topic 5: Grammar of temporal graphics", "September 2025<br>(May 2026)", "Paper submission", "80%",
   "Topic 6: Probabilistic forecasting at scale using tidy data structures", "December 2025", "Theory development", "100%",
   "Topic 6: Probabilistic forecasting at scale using tidy data structures", "June 2025", "IIF OSF 2025 presentation", "100%",
   "Topic 6: Probabilistic forecasting at scale using tidy data structures", "June 2026", "Software development", "90%*",
@@ -231,6 +231,7 @@ tibble::tribble(
 ) |> 
   group_by(Chapter) |> 
   gt::gt() |> 
+  gt::fmt_markdown() |> 
   tab_footnote(
     footnote = md("\\* Software is never really finished, 100% indicates that the work is ready for publication.")
   )
