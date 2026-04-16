@@ -1719,7 +1719,7 @@ Functions which add new features to the ggplot2's grammar.
 :::
 :::
 
-![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
+![](backgrounds/amjd-rdwan--MDJDYKQz6E-unsplash.jpg){.image-left}
 
 ## {.fragment-remove}
 
@@ -1747,7 +1747,7 @@ Functions which add new features to the ggplot2's grammar.
       (Symbol == "AAPL" & Date <= "2014-01-15") | 
         (Symbol == "GOOG" & Date <= "2014-01-13")
     ) |>
-    mutate(Date = date(Sys.Date()) + hours(c(1:3, 3:9, 1:2, 4:9)), DST = ifelse(Symbol == "AAPL", "DST Ends", "DST Begins")) |> 
+    mutate(Date = Sys.Date() + lubridate::hours(c(1:3, 3:9, 1:2, 4:9)), DST = ifelse(Symbol == "AAPL", "DST Ends", "DST Begins")) |> 
     slice(1:3, 3:12, 12:n()) |> 
     mutate(
       open = duplicated(Open),
@@ -1815,8 +1815,8 @@ The x/y position of time is timezone adjusted:
   library(tsibble)
   pedestrian |> 
     filter(Sensor == "Southern Cross Station") |> 
-    filter(year(Date_Time) == 2015) |> 
-    mutate(Date_Time = force_tz(make_datetime(year(Date), month(Date), day(Date), Time), "Australia/Melbourne")) |> 
+    filter(lubridate::year(Date_Time) == 2015) |> 
+    mutate(Date_Time = force_tz(make_datetime(lubridate::year(Date), lubridate::month(Date), lubridate::day(Date), Time), "Australia/Melbourne")) |> 
     ggplot(aes(x = Date_Time - as.POSIXct(Date), y = Count, group = Date)) + 
     geom_line(alpha = 0.2) + 
     theme(axis.text.x = element_blank()) + 
@@ -1836,7 +1836,7 @@ The x/y position of time is timezone adjusted:
   #| fig-height: 3.5
   pedestrian |> 
     filter(Sensor == "Southern Cross Station") |> 
-    filter(year(Date_Time) == 2015) |> 
+    filter(lubridate::year(Date_Time) == 2015) |> 
     ggplot(aes(x = Time, y = Count, group = Date)) + 
     geom_line(alpha = 0.2) + 
     theme(axis.text.x = element_blank()) + 
@@ -1942,7 +1942,7 @@ recent_births <- fpp3::aus_births |>
   filter(Month >= tsibble::yearmonth("2016 Jan"))
 
 aus_total_births <- recent_births |> 
-  index_by(year = year(Month)) |> 
+  index_by(year = lubridate::year(Month)) |> 
   summarise(Births = sum(Births))
 
 recent_births |>
@@ -1989,7 +1989,7 @@ recent_births <- fpp3::aus_births |>
   filter(Month >= tsibble::yearmonth("2016 Jan"))
 
 aus_total_births <- recent_births |> 
-  index_by(year = year(Month)) |> 
+  index_by(year = lubridate::year(Month)) |> 
   summarise(Births = sum(Births))
 
 recent_births |>
@@ -2223,12 +2223,10 @@ Extra-curricular contributions
 ::: {.callout-tip}
 ## Final remarks
 
-::: incremental
 * Good design makes complicated things accessible.
 * Statistical software with semantic vectors is safer.
 * Try mixtime (and distributional)! Maybe not vecvec.
 * Thanks to all who have supported my PhD journey.
-:::
 :::
 
 ::: {.callout-link}
