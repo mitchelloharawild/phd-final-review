@@ -621,6 +621,466 @@ The `mixtime` package simplifies working with time.
 
 ![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
 
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+::: {.column width="60%"}
+
+### Mixed granularity time vectors
+
+![](resources/mixtime.svg){.sticker-float-right}
+:::
+:::
+
+![](backgrounds/jon-tyson-FlHdnPO6dlw-unsplash.jpg){.image-left}
+
+## {}
+
+::: columns
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+
+### Time for ggplot2
+
+![](resources/ggtime.svg){.sticker-float-right}
+
+Two types of `ggtime` functions:
+
+::: {.callout-note icon=false}
+## :framed_picture: Plot helpers
+
+Functions which are used to quickly create a specific plot.
+
+* `autoplot()` / `autolayer()`
+* `ggtime::gg_season()`
+* `ggtime::gg_subseries()`
+
+:::
+
+::: {.fragment .fade-up}
+::: {.callout-tip icon=false}
+## :art: Grammar extensions
+
+Functions which add new features to the ggplot2's grammar.
+
+* `ggtime::geom_time_line()`
+* `ggtime::scale_x_mixtime()`
+* `ggtime::coord_loop()`
+
+:::
+:::
+
+
+:::
+:::
+
+![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-left}
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Geometries
+
+* `geom_time_line()`
+
+  ::: {.fragment .fade-out fragment-index=2}
+  A time-aware version of `geom_line()`. Shows timezone offsets with dashed lines from the `[x/y]_time_offset` **aesthetic**.
+  
+  ```{r}
+  #| code-fold: true
+  #| echo: true
+  library(dplyr)
+  library(ggdist)
+  library(ggtime)
+  library(lubridate) # TODO - remove
+  library(ggplot2)
+  tz_shift <- as_tibble(tsibbledata::gafa_stock) |>
+    filter(
+      (Symbol == "AAPL" & Date <= "2014-01-15") | 
+        (Symbol == "GOOG" & Date <= "2014-01-13")
+    ) |>
+    mutate(Date = date(Sys.Date()) + hours(c(1:3, 3:9, 1:2, 4:9)), DST = ifelse(Symbol == "AAPL", "DST Ends", "DST Begins")) |> 
+    slice(1:3, 3:12, 12:n()) |> 
+    mutate(
+      open = duplicated(Open),
+      closed = c(open[-1], FALSE),
+      Date = Date + open*3600*((DST=="DST Begins")*2-1)
+    ) 
+  
+  tz_shift |> 
+    ggplot(aes(x = Date, y = Close)) + 
+    geom_path(aes(group = cumsum(open))) + 
+    geom_path(linetype = "dashed", data = filter(tz_shift, open | closed)) +
+    facet_wrap(vars(DST), ncol = 2, scales = "free_y") + 
+    scale_shape_manual(values = c("TRUE" = 16, "FALSE" = 1)) + 
+    guides(shape = "none")
+  ```
+  
+  :::
+
+
+::: {.fragment .fade-up fragment-index=2}
+* `geom_time_candle()`
+
+  Shows value changes over time periods (e.g. daily, weekly, ...) which are calculated using the `stat_candle` **statistic**.
+  
+```{r}
+#| code-fold: true
+#| echo: true
+#| fig-height: 3.5
+tsibbledata::gafa_stock |> 
+  filter(Symbol == "GOOG") |> 
+  filter(tsibble::yearmonth(Date) == tsibble::yearmonth("2014 Jun")) |> 
+  ggplot(aes(x = Date)) + 
+  tidyquant::geom_candlestick(
+    aes(open = Open, high = High, low = Low, close = Close),
+    colour_up = "#1FB974", fill_up = "#1FB974", colour_down = "#F4375D", fill_down = "#F4375D"
+  ) + 
+  scale_x_date(date_labels = "%d %b %Y") +
+  labs(y = "GOOG Stock")
+```
+:::
+
+
+:::
+:::
+
+![](backgrounds/gglayers-1528209746.png){.image-right}
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Positions
+
+The x/y position of time is timezone adjusted:
+
+* `position_time_absolute()` positions time at its exact global location.
+
+  ::: {.fragment .fade-out fragment-index=1}
+  ```{r}
+  #| code-fold: true
+  #| echo: true
+  #| fig-height: 3.5
+  library(tsibble)
+  pedestrian |> 
+    filter(Sensor == "Southern Cross Station") |> 
+    filter(year(Date_Time) == 2015) |> 
+    mutate(Date_Time = force_tz(make_datetime(year(Date), month(Date), day(Date), Time), "Australia/Melbourne")) |> 
+    ggplot(aes(x = Date_Time - as.POSIXct(Date), y = Count, group = Date)) + 
+    geom_line(alpha = 0.2) + 
+    theme(axis.text.x = element_blank()) + 
+    labs(x = "Time", title = "Hourly pedestrians passing Southern Cross Station")
+  ```
+
+  Timezone differences (e.g. daylight savings) misaligns seasonal patterns.
+  :::
+
+::: {.fragment .fade-up fragment-index=1}
+* `position_time_civil()` positions time as it appears locally in each timezone.
+
+
+  ```{r}
+  #| code-fold: true
+  #| echo: true
+  #| fig-height: 3.5
+  pedestrian |> 
+    filter(Sensor == "Southern Cross Station") |> 
+    filter(year(Date_Time) == 2015) |> 
+    ggplot(aes(x = Time, y = Count, group = Date)) + 
+    geom_line(alpha = 0.2) + 
+    theme(axis.text.x = element_blank()) + 
+    labs(x = "Time", title = "Hourly pedestrians passing Southern Cross Station")
+  ```
+
+:::
+<!-- TODO: Add example from pedestrian counters -->
+
+:::
+:::
+
+![](backgrounds/gglayers-1528209746.png){.image-right}
+
+
+## {}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Scales
+
+:::{style="font-size:80%;"}
+The scales in `ggplot2` provide:
+
+* `scale_*_date()` for `Date`, 
+* `scale_*_datetime()` for `POSIXct`, 
+* `scale_*_time()` for `hms`.
+
+Extension packages (e.g. `tsibble`) add:
+
+* `scale_*_yearquarter()` for `yearquarter`,
+* `scale_*_yearmonth()` for `yearmonth`, 
+* `scale_*_yearweek()` for `yearweek`.
+:::
+
+::: {.fragment .fade-up}
+::: {.callout-tip style="margin-top: -1em;"}
+
+## Unified scales for time series
+
+`mixtime` has many calendars and granularities.
+
+`ggtime` unifies them all with `scale_*_mixtime()`.
+
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/gglayers-1528209746.png){.image-right}
+
+
+## {}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Scales
+
+The mixtime scales support temporal labels and breaks, much like ggplot2:
+
+* `time_labels` (mixtime format strings)
+* `time_breaks` (duration, e.g. `months(3L)`)
+
+::: {.fragment .fade-up}
+
+These scales also have alignment options:
+
+* `align_discrete` (numeric, 0-1)
+* `time_warp` (duration, e.g. `months(1L)`)
+  `warp` (times, e.g. `2025-01-28`)
+
+:::
+
+:::
+:::
+
+![](backgrounds/gglayers-1528209746.png){.image-right}
+
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+
+### Granularity alignment
+
+::: {.fragment .fade-out fragment-index=1}
+`{ggtime}` **aligns mixed granularities**.
+
+Imagine Australian births (annual) compared with total births by state (monthly).
+:::
+
+```{r}
+recent_births <- fpp3::aus_births |> 
+  filter(Month >= tsibble::yearmonth("2016 Jan"))
+
+aus_total_births <- recent_births |> 
+  index_by(year = year(Month)) |> 
+  summarise(Births = sum(Births))
+
+recent_births |>
+  summarise(Births = sum(Births)) |> 
+  ggplot(aes(x = Month, y = Births)) + 
+  geom_line() + 
+  geom_line(aes(x = make_date(year = year), y = Births / 12), data = aus_total_births, colour = "steelblue", linewidth = 1.5) +
+  geom_point(aes(x = make_date(year = year), y = Births / 12), data = aus_total_births, colour = "darkblue", size = 5)
+```
+
+::: {.fragment .fade-up fragment-index=1}
+::: {.callout-note icon=false}
+
+## :date: Temporal alignment across granularities
+
+When constrained to Date and POSIXct, left alignment is commonly used for less-frequent granularities.
+
+e.g. `2025-01-01` can be 2025, Jan 2025, or Jan 1 2025.
+
+Consequently, plotting is also often left-aligned.
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/chris-lee-70l1tDAI6rM-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+
+### Granularity alignment
+
+`{ggtime}` center aligns granularities.
+
+```{r}
+recent_births <- fpp3::aus_births |> 
+  filter(Month >= tsibble::yearmonth("2016 Jan"))
+
+aus_total_births <- recent_births |> 
+  index_by(year = year(Month)) |> 
+  summarise(Births = sum(Births))
+
+recent_births |>
+  summarise(Births = sum(Births)) |> 
+  ggplot(aes(x = Month, y = Births)) + 
+  geom_line() + 
+  geom_line(aes(x = make_date(year = year, month = 6), y = Births / 12), data = aus_total_births, colour = "forestgreen", linewidth = 1.5) +
+  geom_point(aes(x = make_date(year = year, month = 6), y = Births / 12), data = aus_total_births, colour = "darkgreen", size = 5)
+```
+
+::: {.callout-note icon=false}
+
+## :date: Aligning temporal granularities
+
+Specify alignment of different granularities with `scale_x_mixtime(align_discrete = aes_nudge())`.
+:::
+
+:::
+:::
+
+![](backgrounds/chris-lee-70l1tDAI6rM-unsplash.jpg){.image-left}
+
+
+## {.fragment-remove}
+
+::: columns
+
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+
+### Time warping
+
+`{ggtime}` defaults to center alignment.
+
+::: {.fragment .fade-out fragment-index=1}
+
+Cycles are repeating patterns with an irregular duration (and shape).
+
+```{r}
+#| fig-height: 6.5
+month_progress <- unlist(lapply(lubridate:::N_DAYS_IN_MONTHS, \(x) seq(1, x)/x))
+
+time <- make_date(year = 2025) + 0:364
+# y <- rnorm(length(month_progress), mean = month_progress^4, sd = month_progress*0.1)
+y <- sin(month_progress*2*pi) + rnorm(365, sd = 0.1)
+
+
+tbl_ragged <- tibble(time, y, month_progress)
+tbl_ragged |> 
+  ggplot(aes(x = time - floor_date(time, "month"), y = y, group = month(time))) + 
+  geom_line() +
+  geom_point(
+    data = tbl_ragged |> group_by(yearmonth(time)) |> filter(time %in% range(time)),
+    size = 3
+  ) + 
+  facet_grid(rows = vars(month(time, label = TRUE))) + 
+  labs(x = "Day of month")
+
+```
+:::
+
+::: {.fragment .fade-up fragment-index=1}
+
+Warping cycles to have the same length as "% of cycle" can help **compare cycle shapes**.
+
+::: {.fragment .fade-out fragment-index=2}
+```{r}
+#| fig-height: 6.5
+month_progress <- unlist(lapply(lubridate:::N_DAYS_IN_MONTHS, \(x) seq(1, x)/x))
+
+time <- make_date(year = 2025) + 0:364
+# y <- rnorm(length(month_progress), mean = month_progress^4, sd = month_progress*0.1)
+y <- sin(month_progress*2*pi) + rnorm(365, sd = 0.1)
+
+tbl_justified <- tibble(time, y, month_progress)
+tbl_justified |> 
+  ggplot(aes(x = month_progress, y = y, group = month(time))) + 
+  scale_x_continuous(labels = scales::percent) +
+  geom_line() +
+  geom_point(
+    data = tbl_justified|> group_by(yearmonth(time)) |> filter(time %in% range(time)), 
+    size = 3
+  ) +
+  facet_grid(rows = vars(month(time, label = TRUE))) + 
+  labs(x = "Percentage of month")
+```
+:::
+:::
+
+::: {.fragment .fade-up fragment-index=2}
+
+::: {.callout-note icon=false}
+
+## :date: Temporal alignment across cycles
+
+In `scale_x_mixtime()`, warp time with
+
+* `warp` (stretch time between specific time points)
+* `time_warp` (stretch time by duration, e.g. `"1 month"`)
+
+:::
+:::
+
+:::
+:::
+
+![](backgrounds/chris-lee-70l1tDAI6rM-unsplash.jpg){.image-left}
+
+## {}
+
+::: columns
+
+::: {.column width="60%"}
+
+### Facets & Coordinates
+
+Season plots loop time over seasonalities.
+
+* `coord_loop()`
+
+The time loop points can be specified with:
+
+* `loops` (loop over specific time points)
+* `time_loops` (over durations - `weeks(1L)`)
+
+:::
+:::
+
+![](backgrounds/gglayers-1528209746.png){.image-right}
+
+
 ## {.center}
 
 ::: {style="font-size: 2.5em;"}
