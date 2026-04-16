@@ -621,14 +621,68 @@ The `mixtime` package simplifies working with time.
 
 ![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
 
-## {.fragment-remove}
+## {.center}
 
-::: {.fragment .fade-out fragment-index=4 style="margin-top: auto;"}
-### Path to PhD
+::: {style="font-size: 2.5em;"}
+
+Extra-curricular contributions
 :::
 
+## {background-iframe="https://acefa-epi-analytics.org/"}
+
+::: {.r-stack}
+![](resources/photos/acefa.jpg){.fragment}
+:::
+
+
+## {background-iframe="https://www.f4sg.org/"}
+
+::: {.r-stack}
+![](resources/photos/africast.jpg){.fragment}
+
+![](resources/photos/f4sg.jpg){.fragment}
+
+![](resources/photos/workshop.jpg){.fragment}
+:::
+
+## {background-iframe="https://event.nectric.com.au/iif-osf/"}
+
+::: {.r-stack}
+![](resources/photos/iif-osf.jpg){.fragment}
+:::
+
+## {background-image="resources/photos/ijf-osf.png" background-size="cover" background-position="center"}
+
+## {background-iframe="https://journal.r-project.org/"}
+
+::: {.r-stack}
+![](resources/photos/rjournal.jpg){.fragment}
+:::
+
+## {background-iframe="https://wombat2025.numbat.space/"}
+
+::: {.r-stack}
+![](resources/photos/wombat.jpg){.fragment}
+:::
+
+## {background-image="resources/photos/numbat-hackathon-github.png" background-size="cover" background-position="center"}
+
+::: {.r-stack}
+![](resources/photos/numbat-hackathon.jpg){.fragment}
+:::
+
+## {.fragment-remove}
+
+### Path to PhD
+
+
+![](backgrounds/estee-janssens-zni0zgb3bkQ-unsplash.jpg){.image-right}
+
+
+## {.fragment-remove}
+
 ::: {.timeline .vertical .fragment-conveyor}
-::: {.event .fragment fragment-index=1 data-label="April"}
+::: {.event data-label="April"}
 ✅ Final milestone presentation  
 🕰️ Submit mixtime paper to JCGS
 :::
@@ -639,7 +693,7 @@ The `mixtime` package simplifies working with time.
 🍀 Submit distributional paper to R Journal
 :::
 ::: {.event .fragment fragment-index=3 data-label="June"}
-🕸️ Submit graph-temporal coherency paper to JCGS
+🕸️ Submit graph coherency paper to JCGS
 :::
 
 ::: {.event .fragment fragment-index=4 data-label="July"}
