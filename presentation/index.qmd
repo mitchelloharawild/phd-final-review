@@ -19,6 +19,16 @@ format:
     include-after-body: animate.html
 callout-appearance: simple
 bibliography: citations.yaml
+pagetitle: "PhD Milestone Presentation Final Review"
+date: 2026-04-17
+author: "Mitchell O'Hara-Wild"
+citation:
+  event-title: "PhD Milestone Presentation"
+  event-place: "Melbourne, Australia"
+  genre: "Review panel"
+slides-hub:
+  slug: phd-final-review
+  listed: false
 ---
 
 ## {}
